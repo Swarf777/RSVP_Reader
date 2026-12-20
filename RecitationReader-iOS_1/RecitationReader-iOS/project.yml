@@ -1,0 +1,71 @@
+# XcodeGen project definition. Generate the Xcode project with:   xcodegen generate
+# (install it once with:  brew install xcodegen). The generated RecitationReader.xcodeproj is git-ignored,
+# so this file is the single source of truth for targets and build settings.
+name: RecitationReader
+options:
+  bundleIdPrefix: app.recitationreader
+  deploymentTarget:
+    iOS: "16.0"
+  createIntermediateGroups: true
+settings:
+  base:
+    SWIFT_VERSION: "5.0"
+    MARKETING_VERSION: "1.0.0"      # the version people see in the App Store
+    CURRENT_PROJECT_VERSION: "1"    # the build number: raise it for every upload to App Store Connect
+    # Set your 10-character Apple Developer Team ID here (Xcode > Settings > Accounts), or choose the team
+    # under Signing & Capabilities after opening the project.
+    DEVELOPMENT_TEAM: ""
+targets:
+  RecitationReader:
+    type: application
+    platform: iOS
+    sources:
+      - path: RecitationReader
+        excludes:
+          - Resources/Fonts/README.txt
+    info:
+      path: RecitationReader/Info.plist
+      properties:
+        CFBundleDisplayName: Recitation Reader
+        UILaunchScreen: {}
+        UISupportedInterfaceOrientations:
+          - UIInterfaceOrientationPortrait
+          - UIInterfaceOrientationLandscapeLeft
+          - UIInterfaceOrientationLandscapeRight
+        UISupportedInterfaceOrientations~ipad:
+          - UIInterfaceOrientationPortrait
+          - UIInterfaceOrientationPortraitUpsideDown
+          - UIInterfaceOrientationLandscapeLeft
+          - UIInterfaceOrientationLandscapeRight
+        NSMicrophoneUsageDescription: Recitation Reader listens through the microphone to hear when you finish reading a sentence aloud, so it can show the next one. Audio is analysed on your device and is never recorded, stored or sent anywhere.
+        ITSAppUsesNonExemptEncryption: false
+        UIApplicationSceneManifest:
+          UIApplicationSupportsMultipleScenes: false
+    settings:
+      base:
+        # The bundle identifier is the app's permanent identity in the App Store. Change it BEFORE the first
+        # upload to a reverse-domain name you control, e.g. io.github.<your-github-name>.recitationreader.
+        PRODUCT_BUNDLE_IDENTIFIER: app.recitationreader.reader
+        TARGETED_DEVICE_FAMILY: "1,2"
+        ASSETCATALOG_COMPILER_APPICON_NAME: AppIcon
+        GENERATE_INFOPLIST_FILE: NO
+  RecitationReaderTests:
+    type: bundle.unit-test
+    platform: iOS
+    sources:
+      - path: RecitationReaderTests
+    dependencies:
+      - target: RecitationReader
+    settings:
+      base:
+        GENERATE_INFOPLIST_FILE: YES
+        PRODUCT_BUNDLE_IDENTIFIER: app.recitationreader.reader.tests
+schemes:
+  RecitationReader:
+    build:
+      targets:
+        RecitationReader: all
+        RecitationReaderTests: [test]
+    test:
+      targets:
+        - RecitationReaderTests

@@ -1,0 +1,11 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <style name="Theme.RecitationReader" parent="Theme.AppCompat.Light.NoActionBar">
+        <item name="android:windowBackground">@color/chrome</item>
+        <item name="android:statusBarColor">@color/chrome</item>
+        <item name="android:navigationBarColor">@color/chrome</item>
+        <item name="android:windowLightStatusBar">true</item>
+        <item name="colorAccent">@color/ink</item>
+        <item name="colorPrimary">@color/ink</item>
+    </style>
+</resources>
